@@ -1,0 +1,744 @@
+<html>
+<head>
+    <meta charset="UTF_8">
+    <meta name="TECH STORE" content="We are here for you">
+    <link rel="stylesheet" href="Speakers.css">
+    <script src="../../../../javascript.js"></script>
+    <title>Speakers</title>
+    <style>
+        /*Header NAV*/
+        body{
+            margin: 0px;
+        }
+        .header {
+            position: fixed;
+            width: 100%;
+            background-color: #eee;
+            margin-top: -8px;
+            z-index: 1;
+        }
+
+        .logo-nav {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            margin: 0px;
+            height: 174px;
+        }
+
+        .name_page a img {
+            padding: 50px;
+        }
+
+        .search{
+            padding-top: 50px; 
+            margin-top: 10px;
+        }
+        .search input {
+            color: black;
+            width: 550px;
+            height: 55px;
+            border-style: none;
+            border-radius: 20px;
+            font-size: 20px;
+            padding-left: 15px;
+        }
+
+        .search input:hover {
+            background-color: #fff;
+            border: solid 2px;
+        }
+
+        .search input:focus {
+            background-color: #fff;
+            border: solid 1px;
+        }
+        .icons {
+            display: flex;
+            justify-content: flex-end;
+            column-gap: 15px;
+            padding: 50px;
+        }
+
+        .icons img {
+            height: 35px;
+            width: 35px;
+            border: none;
+            border-radius: 10px;
+            background-color: #68badf ;
+            padding: 15px;
+        }
+
+        .icons a img:hover {
+            background-color: #ffffff;
+        }
+        .notification{
+            display: none;
+            width: 15px;
+            height: 15px;
+            position: absolute;
+            border-radius: 50%;
+            background-color: red;
+            top: 60px;
+            right: 60px;
+            z-index: 0;
+            font-size: 14px;
+            text-align: center;
+            color: #fff;
+        }
+                /*Product NAV*/
+
+        .components-nav {
+            display: flex;
+            column-gap: 65px;
+            background-color: #212121;
+            justify-content: center;
+            height: auto;
+        }
+
+            /*PC_Components*/
+
+        .PC_Components {
+            position: relative;
+            display: block;
+        }
+
+        .Componentsbtn {
+            background-color: #212121;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+        }
+            
+        .PC_Components-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .PC_Components-content a {
+            color: black;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .PC_Components-content a:hover {
+            background-color: #212121;
+            color: #fff;
+        }
+
+        .Componentsbtn:hover {
+            background-color: #ffffff;
+            color: black;
+        }
+
+        .PC_Components:hover .PC_Components-content {
+            display: block;
+        }
+
+        /* M_B MENU */
+        .m_b-content {
+            position: relative;
+        }
+
+        .m_b-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .m_b:hover .m_b-content {
+            display: block;
+        }
+
+        /* CPU MENU */
+        .CPU-content {
+            position: relative;
+        }
+
+        .CPU-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: calc(100% / 9);
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .CPU:hover .CPU-content {
+            display: block;
+        }
+
+        /* GPU MENU */
+        .GPU-content {
+            position: relative;
+        }
+
+        .GPU-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 84px;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .GPU:hover .GPU-content {
+            display: block;
+        }
+
+        /* Coolling Solution */
+        .Coolling_Solution-content {
+            position: relative;
+        }
+
+        .Coolling_Solution-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: calc(100% / 3);
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .Coolling_Solution:hover .Coolling_Solution-content {
+            display: block;
+        }
+
+        /*Laptop*/
+        .Laptop {
+            position: relative;
+            display: block;
+        }
+
+        .Laptopbtn {
+            background-color : #212121;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .Laptop-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .Laptop-content a {
+            color: rgb(0, 0, 0);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .Laptop-content a:hover {
+            background-color: #212121;
+            color: #fff;
+        }
+
+        .Laptopbtn:hover {
+            background-color: #ffffff;
+            color: black;
+        }
+
+        .Laptop:hover .Laptop-content {
+            display: block;
+        }
+
+
+        /*Accessories*/
+
+        .Accessories {
+            position: relative;
+            display: block;
+        }
+
+        .Accessoriesbtn {
+            background-color: #212121;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .Accessories-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .Accessories-content a {
+            color: black;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .Accessories-content a:hover {
+            background-color: #212121;
+            color: #fff;
+        }
+
+        .Accessoriesbtn:hover {
+            background-color: #ffffff;
+            color: black;
+        }
+
+        .Accessories:hover .Accessories-content {
+            display: block;
+        }
+
+        /*Monitor*/
+
+        .Monitor {
+            position: relative;
+            display: block;
+        }
+
+        .Monitorbtn {
+            background-color: #212121;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .Monitorbtn:hover {
+            background-color: #ffffff;
+            color: black;
+        }
+
+                /*MAIN CONTENT*/
+
+        .main {
+            padding-top: 215px;
+            margin-bottom: 8px;
+            display: grid;
+            grid-template-columns: 20% 79%;
+            column-gap: 1%;
+        }
+        .sidebar{
+            background-color: #eee;
+            border: solid black;
+            border-radius: 25px;
+            height: 100%;
+            margin-left: 3px;
+        }
+        .sidebar p{
+            text-align: center;
+        }
+        
+                /*Footer*/
+        .footer {
+            display: grid;
+            grid-template-columns: calc(100%/3) calc(100%/3) calc(100%/3);
+            background-color: #68badf;
+        }
+
+        .footer .slogan {
+            color: #F3F3F3;
+            font-size: 20px;
+            padding-left: 35px;
+        }
+
+        .footer .slogan:hover {
+            color: black;
+        }
+
+        .footer .footer1 {
+            justify-content: center;
+        }
+
+        .footer .footer1 a:link {
+            color: #F3F3F3;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .footer .footer1 a:visited {
+            text-decoration: none;
+            color: #F3F3F3;
+        }
+
+        .footer .footer1 a:hover,
+        .footer .footer1 p:hover {
+            text-decoration: underline;
+            color: black;
+        }
+
+        .footer .footer1 a:active {
+            text-decoration: none;
+        }
+
+        .footer .footer2 a:link {
+            color: #F3F3F3;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .footer .footer2 a:visited {
+            text-decoration: none;
+            color: #F3F3F3;
+        }
+
+        .footer .footer2 a:hover,
+        .footer .footer2 p:hover {
+            text-decoration: underline;
+            color: black;
+        }
+
+        .footer .footer1 a:active {
+            text-decoration: none;
+        }
+
+        .DRA {
+            font-size: 20px;
+            color: #F3F3F3;
+        }
+
+        .DRA:hover {
+            color: black;
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <header>
+            <div class="logo-nav" title="TECH STORE">
+                <div class="name_page">
+                    <a href="../../../../Main/Main.html">
+                        <img src="../../../../LOGO.png">
+                </div>
+                <div class="search">
+                    <input type="search" placeholder="...Search" autocomplete="off">
+                </div>
+                <div class="icons">
+                    <div class="about_us" title="About us">
+                        <a href="#footer">
+                            <img src="../../../../ICONS/contact_support_50dp_000000_FILL0_wght400_GRAD0_opsz48.png" alt="about_us">
+                        </a>
+                    </div>
+                    <div class="contact_us" title="Contact us">
+                        <a href="../../../../Contactus/contactus.html" target="_blank">
+                            <img src="../../../../ICONS/contact_page_50dp_000_FILL0_wght400_GRAD0_opsz48.png" alt="Contact">
+                        </a>
+                    </div>
+                    <div class="login" title="Login">
+                        <a href="../../../../Log in/Login.html" target="_blank">
+                            <img src="../../../../ICONS/login_50dp_000000_FILL0_wght400_GRAD0_opsz48.png" alt="Login">
+                        </a>
+                    </div>
+                    <div class="cart" title="Cart">
+                        <div class="notification" id="notification">0</div>
+                        <a href="../../../../Cart/cart.html" target="_blank">
+                            <img src="../../../../ICONS/shopping_cart_50dp_000000_FILL0_wght400_GRAD0_opsz48.png" alt="Cart">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="components-nav">
+                <div class="PC_Components">
+                    <button class="Componentsbtn">
+                        Components
+                    </button>
+                    <div class="PC_Components-content">
+                        <div class="m_b">
+                            <a href="#">Mother board</a>
+                            <div class="m_b-content">
+                                <a href="../../../components/m-b/Intel/Intel.htm" target="_self">
+                                    Intel
+                                </a>
+                                <a href="../../../components/m-b/AMD/AMD.htm" target="_self">
+                                    AMD
+                                </a>
+                            </div>
+                        </div>
+                        <div class="CPU">
+                            <a href="#">CPU</a>
+                            <div class="CPU-content">
+                                <a href="../../../components/CPU/Intel/intel.htm" target="_self">
+                                    Intel
+                                </a>
+                                <a href="../../../components/CPU/AMD/AMD.htm" target="_self">
+                                    AMD
+                                </a>
+                            </div>
+                        </div>
+                        <div class="GPU">
+                            <a href="#">GPU</a>
+                            <div class="GPU-content">
+                                <a href="../../../components/GPU/Nvidea/Nvidea.htm" target="_self">
+                                    NVIDIA
+                                </a>
+                                <a href="../../../components/GPU/AMD/AMD.htm" target="_self">
+                                    AMD
+                                </a>
+                            </div>
+                        </div>
+                        <div class="Coolling_Solution">
+                            <a href="#">Coolling Solution</a>
+                            <div class="Coolling_Solution-content">
+                                <a href="../../../components/Cooling Solution/AIR Cooler/AIR Cooler.htm" target="_self">
+                                    AIR Cooler
+                                </a>
+                                <a href="../../../components/Cooling Solution/Liqued Cooler/Liqued Cooler.htm" target="_self">
+                                    Liquid Cooler
+                                </a>
+                            </div>
+                        </div>
+                        <a href="../../../components/RAM/RAM.htm" target="_self">
+                            RAM
+                        </a>
+                        <a href="../../../components/HDD/HDD.htm" target="_self">
+                            HDD
+                        </a>
+                        <a href="../../../components/SSD/SSD.htm" target="_self">
+                            SSD
+                        </a>
+                        <a href="../../../components/Case/Case.htm" target="_self">
+                            Case
+                        </a>
+                        <a href="../../../components/Power-supply/Power-supply.htm" target="_self">
+                            Power Supply
+                        </a>
+                    </div>
+                </div>
+                <div class="Laptop">
+                    <button class="Laptopbtn">
+                        Laptop
+                    </button>
+                    <div class="Laptop-content">
+                        <a href="../../../Laptop/MSI/MSI.htm" target="_self">
+                            MSI
+                        </a>
+                        <a href="../../../Laptop/ASUS/ASUS.htm" target="_self">
+                            ASUS
+                        </a>
+                        <a href="../../../Laptop/Business/Business.htm" target="_self">
+                            Business
+                        </a>
+                    </div>
+                </div>
+                <div class="Monitor">
+                    <a href="../../../Monitor/Monitor.html" target="_self">
+                        <button class="Monitorbtn">
+                            Monitor
+                        </button>
+                    </a>
+                </div>
+                <div class="Accessories">
+                    <button class="Accessoriesbtn">
+                        Accessories
+                    </button>
+                    <div class="Accessories-content">
+                        <a href="../../../components/Accessories/Mouse/Mouse.htm" target="_self">
+                            Mouse
+                        </a>
+                        <a href="../../../components/Accessories/Keyboard/Keyboard.htm" target="_self">
+                            Keyboard
+                        </a>
+                        <a href="Speakers.htm" target="_self">
+                            Speakers
+                        </a>
+                        <a href="../../../components/Accessories/Mouse Pad/Mouse Pad.htm" target="_self">
+                            Mouse Pad
+                        </a>
+                        <a href="../../../components/Accessories/Headphones/Headphones.htm" target="_self">
+                            Headphones
+                        </a>
+                        <a href="../../../components/Accessories/Cables & Converters/Cables & Converters.htm" target="_self">
+                            Cables &amp; Converters
+                        </a>
+                    </div>
+                </div>
+            </div> 
+        </header>
+    </div>
+    <div class="main">
+        <div class="sidebar">
+            <sidebar>
+                <p>ADS!</p>
+            </sidebar>
+        </div>
+        <div class="content">
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-1/Logitech-Z607_04.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName1').innerText,6499.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName1">LOGITECH Z607 5.1 SURROUND SOUND SPEAKER SYSTEM Powerful Sound with Bluetooth</p>
+                <p id="price">price : 6.499.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                <img class="image" src="Speaker-2/G560_02.jpg">
+                <div class="buttons">
+                    <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName2').innerText,1499.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                    <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                    <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                </div>
+            </div>
+            <p id="productName2">LOGITECH G560 LIGHTSYNC PC Gaming Speaker</p>
+            <p id="price">price : 1.499.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-3/Logitech-MX_02.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName3').innerText,1300.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName3">Logitech MX Sound Premium Bluetooth Speakers</p>
+                <p id="price">price : 1,300.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-4/Logitech-Z337_01.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName4').innerText,1900.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName4">LOGITECH Z337 AUDIO SYSTEM BLUETOOTH SPEAKER</p>
+                <p id="price">price : 1.900.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-5/Logitech-Z533_02.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName5').innerText,1505.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName5">LOGITECH Z533 SPEAKER SYSTEM WITH SUBWOOFER</p>
+                <p id="price">price : 1.505.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-6/Logitech-Multimedia-2.1-Speakers-Z213_02.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName6').innerText,3500.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName6">LOGITECH Z213 COMPACT 2.1 STEREO SYSTEM</p>
+                <p id="price">price : 3.500.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-7/Logitech-Z906_01.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName7').innerText,5190.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName7">LOGITECH Z906 5.1 SURROUND SOUND SPEAKER SYSTEM</p>
+                <p id="price">price : 5.190.00 EGP</p>
+            </div>
+            <div class="content_1">
+                <div class="inside">
+                    <img class="image" src="Speaker-8/Logitech-Z506_02.jpg">
+                    <div class="buttons">
+                        <button type="button" class="cartButton" onclick="addToCart(document.getElementById('productName8').innerText,4900.00)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-600v-120H320v-80h120v-120h80v120h120v80H520v120h-80ZM280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM40-800v-80h131l170 360h280l156-280h91L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68.5-39t-1.5-79l54-98-144-304H40Z"/></svg></button>
+                        <button type="button" class="favButton" onclick="fav(this)"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="m480-121-41-37q-106-97-175-167.5t-110-126Q113-507 96.5-552T80-643q0-90 60.5-150.5T290-854q57 0 105.5 27t84.5 78q42-54 89-79.5T670-854q89 0 149.5 60.5T880-643q0 46-16.5 91T806-451.5q-41 55.5-110 126T521-158l-41 37Z"/></svg></button>
+                        <button type="button" class="view"><a href="../../../../one product/one product.htm" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></a></button>
+                    </div>
+                </div>
+                <p id="productName8">Logitech Z506 5.1 Surround Sound Speakers</p>
+                <p id="price">price : 4.900.00 EGP</p>
+            </div>
+        </div>
+    </div>
+    <script src="../../../../javascript.js"></script>
+    <div class="footer" id="footer">
+        <div class="slogan">
+            <p>
+                <h4>
+                    We are computer store,<br>We are trying our best to provide everything for you.
+                </h4>
+            </p>
+        </div>
+        <div class="footer1">
+            <div class="contact_us">
+                <p>
+                    <h4>
+                        <a href="../../../../Contactus/contactus.html" target="_blank">
+                            Just contact us!
+                        </a>
+                    </h4>
+                </p>
+            </div>
+            <div class="Login">
+                <p>
+                    <h4>
+                        <a href="../../../../Log in/Login.html" target="_blank">
+                            Login
+                        </a>
+                    </h4>
+                </p>
+            </div>
+            <div class="registration">
+                <p>
+                    <h4>
+                        <a href="../../../../Registration/registration.html" target="_blank">
+                            Registration
+                        </a>
+                    </h4>
+                </p>
+            </div>
+        </div>
+        <div class="footer2">
+            <div class="Feedback">
+                <p>
+                    <h4>
+                        <a href="../../../../FeedBack/feedback.html" target="_blank">
+                            Complaints or Feedbacks
+                        </a>
+                    </h4>
+                </p>
+            </div>
+            <div class="DRA">
+                <p>
+                    <h4>
+                        DRA : 0000-0000-0000-0000
+                    </h4>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
